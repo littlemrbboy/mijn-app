@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Handstand training</title>
-<meta name="claude:search" content="Handstand training tracker and interval timer for calisthenics. Start with a 4-week basics plan, then pick one of three workouts and a level, run a timer for each exercise, tick off what is done, and follow workouts per week, personal bests and the steps from a wall hold to a straddle press from the ground. Blue and coral, with a drawn V-legs handstand.">
+<meta name="claude:search" content="Handstand and calisthenics strength tracker with an interval timer. Start with a 4-week basics plan, then pick one of three workouts and a level, run a timer for each exercise, tick off what is done, and follow workouts per week, personal bests and the steps from a wall hold to a straddle press from the ground. Blue and coral, with a drawn V-legs handstand.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Handstand">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -36,7 +36,7 @@ button{cursor:pointer}select,input{background:var(--bg)}
 #list{list-style:none;margin:20px 0 0;padding:0}
 #list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
 #list .b{display:flex;gap:8px}#list .on{background:var(--mat);border-color:transparent}
-#list li.ok h3{color:var(--soft)}#list .d{font-weight:600;color:var(--link)}
+#list .sec{padding-top:32px;border:0}#list li.ok h3{color:var(--soft)}#list .d{font-weight:600;color:var(--link)}
 #fin{margin-top:20px;width:100%;min-height:54px;font-size:18px}
 #msg{min-height:24px;margin-top:8px}
 @media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr)}#list .b button{flex:1}}
@@ -97,11 +97,18 @@ const PLAN={
   1:[WR,['pancake','Seated V stretch',3,45,30,'Legs wide, knees up to the ceiling. Tilt the hips forward with a long back.'],['comp','Pike leg lifts',4,25,45,'Sit with straight legs, hands by the knees. Lift both heels in small pulses.'],['vlift','V leg lifts',4,25,45,'Legs wide, hands in front. Lift both heels without leaning back.'],['wallv','Wall V open and close',4,25,60,'Chest to the wall. Open the legs to a V and close again, slowly.'],PK],
   2:[WR,['pancake','Seated V stretch',3,60,30,'Walk the hands forward. Chest first, not the head.'],['vlift','V leg lifts',4,30,45,'Hands further forward than last time. Hold the last lift.'],['vhold','Free V-legs tries',6,20,45,'Find balance with legs together, then open them a little at a time.'],['tucksit','Tuck sit to V-sit lean',4,20,45,'From a tuck support, lean back a little and stretch the legs up high.'],PK],
   3:[WR,['pancake','Active V stretch',3,60,30,'Fold, lift the chest halfway, fold again. A light weight is optional.'],['vsl','Straddle L-sit',5,15,60,'Heels clear of the floor for the whole set.'],['float','Straddle press float',5,20,75,'Lean until the toes leave the floor. Hold them there for a moment.'],['vsit','V-sit practice',4,15,60,'From an L-sit, push the hips forward and lift the feet above hip height.'],PK]}}};
-// Weeks 1 to 4: the same 6 exercises on each of the 3 days. The 7th value is the number of reps in a set.
+// Weeks 1 to 4: the same 6 handstand exercises on each of the 3 days. The 7th value is the number of reps in a set.
 const BASE=[['pikehold','Pike hold',2,10,45,'Circle your wrists first. Feet on two blocks or low, sturdy books, hands on the floor. Come up on your toes, bring the hips over the shoulders and push the floor away.'],['pikewalk','Plank to pike walks',2,45,45,'From a plank, walk your feet in with small steps until the hips are high, then walk back out. Arms stay straight.',8],['curl','Wrist curls',2,60,30,'Arm straight ahead, palm up, light dumbbell or water bottle. Curl the wrist up and lower slowly. Do both arms in each set.',10],['rcurl','Reverse wrist curls',2,60,30,'The same with the palm down: lift the back of the hand and lower slowly. Do both arms in each set.',10],['puppy','Extended puppy pose',2,20,30,'On your knees, hips above the knees, forearms on a firm cushion. Let the chest sink and keep the ribs in.'],['iraise','Prone I raise',2,30,45,'Lie face down with the arms stretched past your ears. Lift both arms, hold for a moment, lower with control.',6]];
 for(const k in PLAN)PLAN[k].ex[0]=BASE;
+// Strength: a push, a pull and a leg exercise at the end of every workout, harder on each level.
+const FORCE=[
+ [['pushup','Push-ups',3,40,60,'Body in one straight line, elbows at about 45 degrees, chest close to the floor. Too hard? Put your hands on a bench or go on your knees.',8],['row','Bodyweight rows',3,40,60,'Hang under a low bar or rings with a straight body and pull your chest up to your hands. More upright is easier.',8],['squat','Squats',3,45,45,'Feet shoulder-width, heels down. Sit as deep as you can with a long back.',12]],
+ [['pushup','Push-ups',3,45,60,'Full range, with the elbows locked at the top. Lower for 2 seconds.',12],['row','Pull-up negatives',3,30,75,'Step or jump up until your chin is over the bar, then lower yourself for 3 to 5 seconds.',5],['squat','Split squats',3,60,45,'One foot far in front. Lower the back knee to just above the floor. 8 for each leg.',16]],
+ [['pushup','Diamond push-ups',3,45,75,'Hands close together under your chest, elbows along your sides.',10],['row','Pull-ups',3,40,90,'Start from a dead hang, shoulders down first. No swinging.',5],['squat','Bulgarian split squats',3,70,60,'Back foot on a chair against the wall. 8 for each leg.',16]],
+ [['pushup','Archer push-ups',3,50,90,'Hands wide. Lower to one side while the other arm stays straight, then change sides.',8],['row','Pull-ups',4,45,90,'Pull your chest towards the bar. Lower with control.',8],['squat','Pistol squats to a chair',3,60,60,'On one leg, sit down slowly and stand up again. 5 for each leg.',10]]];
+for(const k in PLAN)for(const l in PLAN[k].ex)PLAN[k].ex[l]=[...PLAN[k].ex[l],...FORCE[l]];
 const DN=['','Monday','','Wednesday','','Friday'],nm=(k,l)=>l===0?'Basics':PLAN[k]?.name;
-const KINDS={wall:['Wall hold','sec'],free:['Free handstand','sec'],v:['V-legs handstand','sec'],press:['Presses in a row','reps']};
+const KINDS={wall:['Wall hold','sec'],free:['Free handstand','sec'],v:['V-legs handstand','sec'],press:['Presses in a row','reps'],push:['Push-ups in a row','reps'],pull:['Pull-ups in a row','reps']};
 const STEPS=[['wall','Hold 45 s at the wall','Chest to the wall, straight line. Then go to level 2.'],['free','Balance free for 10 s','No wall, no steps. Stay on level 2.'],['v','Hold the V for 10 s','Free handstand with open legs. Then go to level 3.'],['press','Press up from the ground','Wide legs, no jump, from floor to handstand.']];
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},today=()=>iso(new Date());
 const monday=(d,w=0)=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7-7*w));
@@ -128,9 +135,9 @@ function paint(){
  $('heroSub').textContent=tdone?'Good work. Let your wrists rest now.':p?'Time for your handstand workout.':'Recover today, or catch up on a workout you missed.';
  $('start').textContent=tdone||!p?'See the workouts':'Start the workout';
  $('tabs').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${S.level?PLAN[k].name:DN[PLAN[k].day]}</button>`).join('');
- $('level').value=S.level;$('sname').textContent=nm(S.tab,S.level);$('sinfo').textContent=`About ${mins()} minutes, planned for ${DN[PLAN[S.tab].day]}`+(S.level?'':wk<=4?`. Week ${wk} of 4, the same 6 exercises 3 times a week.`:'. Your 4 weeks are done: set the level to 1 when these feel easy.');
+ $('level').value=S.level;$('sname').textContent=nm(S.tab,S.level);$('sinfo').textContent=`About ${mins()} minutes, planned for ${DN[PLAN[S.tab].day]}`+(S.level?'':wk<=4?`. Week ${wk} of 4, the same ${list().length} exercises 3 times a week.`:'. Your 4 weeks are done: set the level to 1 when these feel easy.');
  const cur=S.w[id(S.tab)]||{done:[]};
- $('list').innerHTML=list().map((e,i)=>{const on=cur.done.includes(e[0]);return`<li class="${on?'ok':''}"><div><h3>${e[1]}</h3><p class="d">${e[2]>1?e[2]+' sets of ':''}${e[6]?e[6]+' reps in '+e[3]+' s':e[3]+' s'}${e[4]?', '+e[4]+' s rest':''}</p><p class="soft">${e[5]}</p></div><div class="b"><button data-time="${i}" aria-label="Start timer for ${e[1]}">Timer</button><button data-did="${e[0]}" aria-pressed="${on}" class="${on?'on':''}" aria-label="${e[1]} done">${on?'✓ Done':'I did it'}</button></div></li>`}).join('');
+ $('list').innerHTML=list().map((e,i)=>{const on=cur.done.includes(e[0]);return`${e[0]==='pushup'?'<li class="sec"><h2>Strength</h2></li>':''}<li class="${on?'ok':''}"><div><h3>${e[1]}</h3><p class="d">${e[2]>1?e[2]+' sets of ':''}${e[6]?e[6]+' reps in '+e[3]+' s':e[3]+' s'}${e[4]?', '+e[4]+' s rest':''}</p><p class="soft">${e[5]}</p></div><div class="b"><button data-time="${i}" aria-label="Start timer for ${e[1]}">Timer</button><button data-did="${e[0]}" aria-pressed="${on}" class="${on?'on':''}" aria-label="${e[1]} done">${on?'✓ Done':'I did it'}</button></div></li>`}).join('');
  $('fin').textContent=cur.complete?'✓ Logged for today. Undo':'I did this workout';$('fin').className=cur.complete?'':'go';
  const n=w=>{const a=monday(new Date(),w),b=monday(new Date(),w-1);return done.filter(x=>x.date>=a&&x.date<b).length};
  let st=n(0)>=3?1:0;for(let w=1;w<520&&n(w)>=3;w++)st++;
