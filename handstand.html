@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handstand training</title>
+<meta name="claude:search" content="Handstand training tracker and interval timer for calisthenics. Start with a 4-week basics plan, then pick one of three workouts and a level, run a timer for each exercise, tick off what is done, and follow workouts per week, personal bests and the steps from a wall hold to a straddle press from the ground. Blue and coral, with a drawn V-legs handstand.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Handstand">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1733);--ink:light-dark(#101b38,#eef3ff);--soft:light-dark(#4b587a,#a9b7da);--mat:light-dark(#dfe9ff,#16295a);--line:light-dark(#c3d2f5,#2a4180);--blue:light-dark(#1746a2,#12367f);--link:light-dark(#1746a2,#a8c4ff);--coral:#ff9b7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:36px}h3{font-size:24px}p{margin:0}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1040px;margin:auto}
+button,select,input{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;padding:0 16px}
+button{cursor:pointer}select,input{background:var(--bg)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.go{background:var(--coral);color:#2b0d02;border-color:transparent}
+.soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--blue);color:#fff;padding-block:0}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);gap:16px;align-items:end}
+#top .txt{padding-block:36px;align-self:center}#top h1{font-size:clamp(38px,8vw,64px);margin:6px 0 10px}
+#top p{color:#dce7ff}#top .go{margin-top:18px}#top svg{display:block;width:100%;max-height:380px}
+</style>
+<header id="top" class="band"><div class="in"><div class="txt"><p id="when">Today</p><h1 id="hero">Handstand training</h1><p id="heroSub">From a wall hold to a press from the ground, legs in a V.</p><button class="go" id="start">Start the workout</button></div>
+<svg viewBox="0 0 300 330" role="img" aria-label="A handstand with the legs open in a V"><rect y="306" width="300" height="24" fill="#0e2c69"/><ellipse cx="150" cy="307" rx="62" ry="5" fill="#0a2152"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 152 92 88 34 34M150 152 208 88 266 34" stroke="#ff9b7a" stroke-width="25"/><path d="M150 152 208 88 266 34" stroke="#ec7c58" stroke-width="25"/><path d="M150 214V158" stroke="#fff" stroke-width="46"/><path d="M131 212 120 258 122 300M169 212 180 258 178 300" stroke="#ffc4ae" stroke-width="17"/><path d="M122 301H108M178 301H192" stroke="#ffc4ae" stroke-width="11"/></g><circle cx="150" cy="258" r="20" fill="#ffc4ae"/><path d="M130 262a20 20 0 0 0 40 0q-20 8-40 0" fill="#5a2413"/></svg></div></header>
+
+<style>
+#tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#list{list-style:none;margin:20px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+#list .b{display:flex;gap:8px}#list .on{background:var(--mat);border-color:transparent}
+#list li.ok h3{color:var(--soft)}#list .d{font-weight:600;color:var(--link)}
+#fin{margin-top:20px;width:100%;min-height:54px;font-size:18px}
+#msg{min-height:24px;margin-top:8px}
+@media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr)}#list .b button{flex:1}}
+</style>
+<main><section class="band" id="workout"><div class="in"><h2 id="sname">Workout</h2><p class="soft" id="sinfo" style="margin:6px 0 16px"></p>
+<div class="row"><div class="row" id="tabs" role="group" aria-label="Workout"></div><label class="row">Level <select id="level"><option value="0">Basics, weeks 1–4</option><option value="1">1, at the wall</option><option value="2">2, balancing free</option><option value="3">3, pressing up</option></select></label></div>
+<ol id="list"></ol><button class="go" id="fin">I did this workout</button><p id="msg" class="soft" role="status"></p></div></section>
+
+<style>
+#prog{background:var(--mat)}.nums{display:flex;flex-wrap:wrap;gap:12px 48px;margin:18px 0}
+.nums b{display:block;font:700 56px/1 "Barlow Condensed",Barlow,sans-serif}
+#weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end}
+#weeks div{display:grid;gap:4px}#weeks i{height:20px;border-radius:5px;background:color-mix(in srgb,var(--ink) 13%,transparent)}#weeks i.f{background:light-dark(#1746a2,#ff9b7a)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;margin-top:36px}
+.log{list-style:none;padding:0;margin:12px 0 0}.log li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.log button{border:0;color:var(--link);padding:0 8px}
+#bestf input{width:96px}#bestf{margin-top:12px}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-top:8px}.bar span:nth-child(2) i{display:block;height:16px;border-radius:4px;background:light-dark(#1746a2,#ff9b7a)}
+</style>
+<section class="band" id="prog"><div class="in"><h2>Progress</h2><div class="nums"><div><b id="nw">0</b>of 3 this week</div><div><b id="nt">0</b>workouts done</div><div><b id="ns">0</b>weeks in a row with 3</div></div>
+<div id="weeks" role="img" aria-label="Workouts in each of the last 12 weeks"></div><p class="soft" style="margin-top:8px">The last 12 weeks, this week at the right</p>
+<div class="two"><div><h3>Personal bests</h3><form id="bestf" class="row"><label for="kind" class="soft" style="flex-basis:100%">What did you test?</label><select id="kind"></select><input id="val" type="number" inputmode="numeric" min="1" max="600" placeholder="sec" aria-label="Result"><button>Save</button></form><div id="bars"></div></div>
+<div><h3>Workout log</h3><ul class="log" id="log"></ul></div></div></div></section>
+
+<style>
+#steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px}
+#steps li{border-top:6px solid var(--line);padding-top:12px}#steps li.f{border-color:var(--coral)}#steps button{margin-top:12px}
+.safe{margin:36px 0 0;max-width:68ch;display:grid;gap:10px}
+footer{height:24px}body.t footer{height:250px}
+</style>
+<section class="band"><div class="in"><h2>From the wall to the ground press</h2><ol id="steps"></ol>
+<div class="safe"><h3>Train safely</h3><p>Learn to bail before you practise free: when you tip over, turn one hand and step down sideways like a cartwheel. Keep the space around you clear.</p><p>Warm up your wrists every time. Muscles may burn, but sharp pain in a wrist, elbow or shoulder means stop for today, and see a physio if it stays.</p><p>Stay on a level until you pass its step. The press usually takes many months, so short holds with good form beat long ugly ones.</p></div></div></section></main><footer></footer>
+
+<style>
+#timer{position:fixed;inset:auto 0 0;background:#0e2c69;color:#fff;padding:14px max(5vw,16px) calc(14px + env(safe-area-inset-bottom,0px));z-index:5;transition:background .2s}
+#timer[hidden]{display:none}#timer.work{background:#ff9b7a;color:#2b0d02}#timer .in{display:grid;gap:6px}
+#clock{font:700 76px/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#timer button{border-color:currentColor;flex:1 1 auto;padding:0 10px}#tp{height:6px;border-radius:3px;background:#0003;overflow:hidden}#tp i{display:block;height:100%;background:currentColor}
+</style>
+<aside id="timer" aria-label="Exercise timer" hidden><div class="in"><div class="row" style="justify-content:space-between"><div><strong id="tn"></strong><div id="tph"></div></div><div id="clock">0:00</div></div><div id="tp"><i></i></div><div class="row"><button id="tpause">Pause</button><button id="tskip">Skip</button><button id="tless" aria-label="5 seconds less">−5 s</button><button id="tmore" aria-label="5 seconds more">+5 s</button><button id="tsound">Sound on</button><button id="tx">Close</button></div></div></aside>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// id, name, sets, work seconds, rest seconds, cue
+const WR=['wrist','Wrist warm-up',1,120,0,'On hands and knees, rock gently over flat palms, then over the backs of the hands. Circle both ways.'];
+const PK=['pike','Pike stretch',2,60,15,'Sit with straight legs and fold from the hips. Breathe out to go deeper.'];
+const PLAN={
+ balance:{name:'Balance',day:1,ex:{
+  1:[WR,['cwall','Chest-to-wall hold',4,30,60,'Walk your feet up the wall, belly facing it. Push the floor away, ribs in, toes pointed.'],['hollow','Hollow hold',4,25,40,'On your back, lower back pressed down, arms and legs just off the floor.'],['shrug','Wall handstand shrugs',3,30,45,'In the wall hold, sink and push tall through the shoulders. Elbows stay locked.'],['kick','Kick-ups to the wall',8,20,25,'Back to the wall. Kick softly, so that your heels touch without a bang.']],
+  2:[WR,['cwall','Chest-to-wall hold',3,45,60,'Only your toes touch. Hold one straight line from hands to feet.'],['toe','Toe pulls',5,25,45,'Chest to the wall. Press through the fingertips until the feet float off.'],['free','Free handstand tries',8,20,40,'Kick up away from the wall. Steer with your fingers, look between your hands.'],['hrock','Hollow rocks',3,30,40,'Keep the hollow shape and rock without bending.']],
+  3:[WR,['free','Free handstand',6,30,60,'Aim for one long, still hold each set.'],['vhold','V-legs handstand',6,20,60,'Balance first, then open both legs slowly and evenly into the V.'],['tuckhs','Tuck and open',4,20,60,'From balance, bend to a tuck and stretch up again without falling.'],['taps','Wall shoulder taps',4,25,60,'Chest to the wall. Shift over one arm, tap the shoulder, change.']]}},
+ press:{name:'Press',day:3,ex:{
+  1:[WR,['pikepu','Pike push-ups',4,30,75,'Hips high. Lower the head in front of the hands. Around 6 to 8 reps.'],['lean','Plank lean',4,20,45,'From a push-up position, lean the shoulders past the hands. Arms locked.'],['walk','Wall walks',4,30,75,'From a plank, walk feet up and hands in, then back out with control.'],['tucksit','Tuck support hold',4,15,45,'Hands beside the hips, push down, lift the hips with knees tucked. Use chairs or blocks if needed.'],PK],
+  2:[WR,['pikepu','Raised pike push-ups',4,30,90,'Feet on a chair or box. Around 5 to 8 reps.'],['neg','Wall press negatives',5,20,75,'Chest to the wall. Open the legs and lower them as slowly as you can.'],['boxlean','Box press lean',4,20,60,'Feet on a box, hands on the floor. Stack the hips over the shoulders until the feet feel light.'],['lsit','L-sit',5,15,45,'Straight legs if you can, one leg tucked if not.']],
+  3:[WR,['boxpress','Press from a box',5,20,90,'Legs wide on the box. Lean, lift the hips over the hands, float up. 1 to 3 reps.'],['fneg','Free press negatives',5,15,90,'From a handstand, lower wide legs slowly to the floor.'],['floor','Straddle press from the floor',5,15,90,'Hands down, legs wide, lean forward. Lift with the hips, do not jump.'],['lsit','Straddle L-sit',4,20,60,'Hands between the legs. Push tall and lift both heels.']]}},
+ vlegs:{name:'V legs',day:5,ex:{
+  1:[WR,['pancake','Seated V stretch',3,45,30,'Legs wide, knees up to the ceiling. Tilt the hips forward with a long back.'],['comp','Pike leg lifts',4,25,45,'Sit with straight legs, hands by the knees. Lift both heels in small pulses.'],['vlift','V leg lifts',4,25,45,'Legs wide, hands in front. Lift both heels without leaning back.'],['wallv','Wall V open and close',4,25,60,'Chest to the wall. Open the legs to a V and close again, slowly.'],PK],
+  2:[WR,['pancake','Seated V stretch',3,60,30,'Walk the hands forward. Chest first, not the head.'],['vlift','V leg lifts',4,30,45,'Hands further forward than last time. Hold the last lift.'],['vhold','Free V-legs tries',6,20,45,'Find balance with legs together, then open them a little at a time.'],['tucksit','Tuck sit to V-sit lean',4,20,45,'From a tuck support, lean back a little and stretch the legs up high.'],PK],
+  3:[WR,['pancake','Active V stretch',3,60,30,'Fold, lift the chest halfway, fold again. A light weight is optional.'],['vsl','Straddle L-sit',5,15,60,'Heels clear of the floor for the whole set.'],['float','Straddle press float',5,20,75,'Lean until the toes leave the floor. Hold them there for a moment.'],['vsit','V-sit practice',4,15,60,'From an L-sit, push the hips forward and lift the feet above hip height.'],PK]}}};
+// Weeks 1 to 4: the same 6 exercises on each of the 3 days. The 7th value is the number of reps in a set.
+const BASE=[['pikehold','Pike hold',2,10,45,'Circle your wrists first. Feet on two blocks or low, sturdy books, hands on the floor. Come up on your toes, bring the hips over the shoulders and push the floor away.'],['pikewalk','Plank to pike walks',2,45,45,'From a plank, walk your feet in with small steps until the hips are high, then walk back out. Arms stay straight.',8],['curl','Wrist curls',2,60,30,'Arm straight ahead, palm up, light dumbbell or water bottle. Curl the wrist up and lower slowly. Do both arms in each set.',10],['rcurl','Reverse wrist curls',2,60,30,'The same with the palm down: lift the back of the hand and lower slowly. Do both arms in each set.',10],['puppy','Extended puppy pose',2,20,30,'On your knees, hips above the knees, forearms on a firm cushion. Let the chest sink and keep the ribs in.'],['iraise','Prone I raise',2,30,45,'Lie face down with the arms stretched past your ears. Lift both arms, hold for a moment, lower with control.',6]];
+for(const k in PLAN)PLAN[k].ex[0]=BASE;
+const DN=['','Monday','','Wednesday','','Friday'],nm=(k,l)=>l===0?'Basics':PLAN[k]?.name;
+const KINDS={wall:['Wall hold','sec'],free:['Free handstand','sec'],v:['V-legs handstand','sec'],press:['Presses in a row','reps']};
+const STEPS=[['wall','Hold 45 s at the wall','Chest to the wall, straight line. Then go to level 2.'],['free','Balance free for 10 s','No wall, no steps. Stay on level 2.'],['v','Hold the V for 10 s','Free handstand with open legs. Then go to level 3.'],['press','Press up from the ground','Wide legs, no jump, from floor to handstand.']];
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),at=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},today=()=>iso(new Date());
+const monday=(d,w=0)=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7-7*w));
+const say=s=>at(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),mmss=s=>Math.floor(s/60)+':'+pad(s%60);
+const planned=()=>Object.keys(PLAN).find(k=>PLAN[k].day===new Date().getDay());
+const S={tab:null,level:0,steps:[],w:{},b:{},ready:false},ORDER=Object.keys(PLAN);
+const LS='handstand_v1',web=!window.claude; // outside Claude, progress is kept in this browser
+let db=null,T=null,sound=true,ac=null,q=Promise.resolve();
+const id=k=>today()+'_'+k,list=()=>PLAN[S.tab].ex[S.level],mins=()=>Math.round(list().reduce((a,e)=>a+5+e[2]*e[3]+(e[2]-1)*e[4],0)/60+list().length*.5);
+const msg=t=>$('msg').textContent=t;
+// Each change goes to the store, in order. Without a store it stays in this page only.
+function save(path,val){const[c,i]=path.split('/');if(c==='workouts'||c==='bests'){const o=c==='workouts'?S.w:S.b;val?o[i]=val:delete o[i]}paint();
+ if(web&&S.ready){try{localStorage.setItem(LS,JSON.stringify({w:S.w,b:S.b,level:S.level,steps:S.steps}))}catch{msg('This browser blocks saving. Turn off private browsing and try again.')}return}
+ if(db)q=q.then(()=>val?db.doc(path).set(val):db.doc(path).delete()).catch(()=>msg('That did not save. Check your connection and try again.'))}
+const ok=()=>{if(!S.ready)msg('Still loading your progress, try again in a moment.');return S.ready};
+const saveSet=()=>save('settings/main',{level:S.level,steps:S.steps});
+function mark(key,ex,on){if(!ok())return;const o=S.w[id(key)]||{date:today(),session:key,done:[],complete:false},done=o.done.filter(x=>x!==ex);if(on)done.push(ex);
+ const all=PLAN[key].ex[S.level].every(e=>done.includes(e[0]));if(!done.length&&!o.complete)return save('workouts/'+id(key),null);save('workouts/'+id(key),{...o,level:S.level,done,complete:o.complete||all,at:Date.now()});if(all&&on&&!o.complete)msg('All exercises done. The workout is logged.')}
+function paint(){
+ const first=Object.values(S.w).map(x=>x.date).sort()[0],wk=first?1+Math.floor(Math.round((at(today())-at(first))/864e5)/7):1;
+ const p=planned(),done=Object.values(S.w).filter(x=>x.complete),tdone=done.some(x=>x.date===today());
+ $('when').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ $('hero').textContent=tdone?'Done for today':p?nm(p,S.level)+' day':'Rest day';
+ $('heroSub').textContent=tdone?'Good work. Let your wrists rest now.':p?'Time for your handstand workout.':'Recover today, or catch up on a workout you missed.';
+ $('start').textContent=tdone||!p?'See the workouts':'Start the workout';
+ $('tabs').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${S.level?PLAN[k].name:DN[PLAN[k].day]}</button>`).join('');
+ $('level').value=S.level;$('sname').textContent=nm(S.tab,S.level);$('sinfo').textContent=`About ${mins()} minutes, planned for ${DN[PLAN[S.tab].day]}`+(S.level?'':wk<=4?`. Week ${wk} of 4, the same 6 exercises 3 times a week.`:'. Your 4 weeks are done: set the level to 1 when these feel easy.');
+ const cur=S.w[id(S.tab)]||{done:[]};
+ $('list').innerHTML=list().map((e,i)=>{const on=cur.done.includes(e[0]);return`<li class="${on?'ok':''}"><div><h3>${e[1]}</h3><p class="d">${e[2]>1?e[2]+' sets of ':''}${e[6]?e[6]+' reps in '+e[3]+' s':e[3]+' s'}${e[4]?', '+e[4]+' s rest':''}</p><p class="soft">${e[5]}</p></div><div class="b"><button data-time="${i}" aria-label="Start timer for ${e[1]}">Timer</button><button data-did="${e[0]}" aria-pressed="${on}" class="${on?'on':''}" aria-label="${e[1]} done">${on?'✓ Done':'I did it'}</button></div></li>`}).join('');
+ $('fin').textContent=cur.complete?'✓ Logged for today. Undo':'I did this workout';$('fin').className=cur.complete?'':'go';
+ const n=w=>{const a=monday(new Date(),w),b=monday(new Date(),w-1);return done.filter(x=>x.date>=a&&x.date<b).length};
+ let st=n(0)>=3?1:0;for(let w=1;w<520&&n(w)>=3;w++)st++;
+ $('nw').textContent=n(0);$('nt').textContent=done.length;$('ns').textContent=st;
+ $('weeks').innerHTML=Array.from({length:12},(_,k)=>{const c=n(11-k);return'<div>'+[3,2,1].map(x=>`<i class="${c>=x?'f':''}"></i>`).join('')+'</div>'}).join('');
+ $('log').innerHTML=Object.entries(S.w).sort((a,b)=>b[1].date.localeCompare(a[1].date)).slice(0,60).map(([i,x])=>`<li><span>${esc(say(x.date))}, ${esc(nm(x.session,x.level))}${x.complete?'':` <span class="soft">(${x.done.length} exercise${x.done.length===1?'':'s'})</span>`}</span><button data-del="${esc(i)}" aria-label="Delete ${esc(say(x.date))}">Delete</button></li>`).join('')||'<li class="soft">Your first workout will show here.</li>';
+ bests();
+ $('steps').innerHTML=STEPS.map(s=>{const f=S.steps.includes(s[0]);return`<li class="${f?'f':''}"><h3>${s[1]}</h3><p class="soft">${s[2]}</p><button data-step="${s[0]}" aria-pressed="${f}">${f?'✓ I can do this':'I can do this'}</button></li>`}).join('')}
+function bests(){const k=$('kind').value,u=KINDS[k][1],r=Object.entries(S.b).filter(x=>x[1].kind===k).sort((a,b)=>a[1].at-b[1].at).slice(-8),m=Math.max(1,...r.map(x=>+x[1].value||0));$('val').placeholder=u;
+ $('bars').innerHTML=r.map(([i,x])=>`<div class="bar"><span class="soft">${esc(at(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</span><span><i style="width:${(+x.value||0)/m*100}%"></i></span><b>${esc(x.value)} ${u==='sec'?'s':'×'}</b></div>`).join('')+(r.length?`<button id="undob" data-delb="${esc(r.at(-1)[0])}" style="margin-top:12px">Remove the last one</button>`:`<p class="soft" style="margin-top:12px">Test once every two weeks and save the result here.</p>`)}
+$('kind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('kind').onchange=bests;
+
+// Timer: works from the clock, so it stays right when the phone was locked
+function beep(f,d=.15){if(!sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+function go(i){const e=list()[i];try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}T={key:S.tab,e,set:1,ph:'ready',len:5,end:Date.now()+5000,left:null,last:0};$('timer').hidden=false;document.body.classList.add('t');tick()}
+function next(from){const[,,sets,work,rest]=T.e;const set=(p,l)=>{T.ph=p;T.len=l;T.end=from+l*1000};
+ if(T.ph==='ready'||T.ph==='rest'){if(T.ph==='rest')T.set++;set('work',work);beep(880,.4)}
+ else if(T.ph==='work'){if(T.set<sets){set('rest',rest);beep(440,.4)}else{T.ph='done';T.end=from;beep(660,.8);mark(T.key,T.e[0],true)}}}
+function tick(){if(!T)return;const now=Date.now();if(T.left===null)while(T.ph!=='done'&&now>=T.end)next(T.end);
+ const ms=T.left??Math.max(0,T.end-now),s=T.ph==='done'?0:Math.ceil(ms/1000);if(T.left===null&&s!==T.last&&s<=3&&s>0&&T.ph!=='done')beep(600,.08);T.last=s;
+ $('tn').textContent=T.e[1];$('tph').textContent=T.ph==='done'?'Done and ticked off':({ready:'Get ready',work:'Go',rest:'Rest'})[T.ph]+`, set ${T.ph==='rest'?T.set+1:T.set} of ${T.e[2]}`;
+ $('clock').textContent=mmss(s);$('tp').firstChild.style.width=(T.ph==='done'?100:Math.max(0,100-ms/T.len/10))+'%';$('timer').className=T.ph==='work'?'work':'';
+ $('tpause').textContent=T.ph==='done'?'Next exercise':T.left===null?'Pause':'Go on';for(const b of['tskip','tless','tmore'])$(b).disabled=T.ph==='done'}
+setInterval(tick,200);document.addEventListener('visibilitychange',tick);
+const close=()=>{T=null;$('timer').hidden=true;document.body.classList.remove('t')};
+$('tpause').onclick=()=>{if(T.ph==='done'){S.tab=T.key;const o=S.w[id(T.key)]?.done||[],i=list().findIndex(e=>!o.includes(e[0])&&e[0]!==T.e[0]);paint();return i<0?close():go(i)}if(T.left===null)T.left=Math.max(0,T.end-Date.now());else{T.end=Date.now()+T.left;T.left=null}tick()};
+$('tskip').onclick=()=>{const p=T.left!==null;next(Date.now());if(p)T.left=T.ph==='done'?null:T.len*1000;tick()};
+const shift=d=>{if(T.left!==null)T.left=Math.max(1000,T.left+d);else T.end=Math.max(Date.now()+1000,T.end+d);T.len=Math.max(T.len+d/1000,1);tick()};
+$('tless').onclick=()=>shift(-5000);$('tmore').onclick=()=>shift(5000);$('tx').onclick=close;
+$('tsound').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off'};
+
+$('start').onclick=()=>$('workout').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('level').onchange=e=>{if(!ok()){e.target.value=S.level;return}S.level=+e.target.value;saveSet()};
+$('fin').onclick=()=>{if(!ok())return;const k='workouts/'+id(S.tab),o=S.w[id(S.tab)];if(o?.complete){save(k,o.done.length&&o.done.length<list().length?{...o,complete:false}:null);msg('Taken back.')}else{save(k,{date:today(),session:S.tab,level:S.level,done:list().map(e=>e[0]),complete:true,at:Date.now()});msg('Logged. Well done.')}};
+$('bestf').onsubmit=e=>{e.preventDefault();const v=Math.round(+$('val').value);if(!ok()||!(v>0))return;save('bests/b'+Date.now(),{kind:$('kind').value,value:v,date:today(),at:Date.now()});$('val').value=''};
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.tab){S.tab=d.tab;msg('');paint()}else if(d.time)go(+d.time);else if(d.did)mark(S.tab,d.did,e.target.getAttribute('aria-pressed')!=='true');
+ else if(d.del){if(ok())save('workouts/'+d.del,null)}else if(d.delb){if(ok())save('bests/'+d.delb,null)}
+ else if(d.step&&ok()){S.steps=S.steps.includes(d.step)?S.steps.filter(x=>x!==d.step):[...S.steps,d.step];saveSet()}});
+
+async function store(){
+ if(web){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');S.w=d.w||{};S.b=d.b||{};S.level=[0,1,2,3].includes(d.level)?d.level:0;S.steps=d.steps||[]}catch{}S.ready=true;paint();return}
+ try{db=await window.claude?.use?.('db')}catch{}
+ if(!db){S.ready=true;msg('Progress is not being saved in this view. Open the page in Claude while signed in.');return}
+ const got=new Set(),seen=k=>{got.add(k);if(got.size===3&&!S.ready){S.ready=true;msg('')}paint()},bad=()=>msg('Your progress could not load. Close the page and open it again.');
+ const slow=setTimeout(()=>{if(!S.ready)bad()},10000);
+ const col=(c,k)=>db.collection(c).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;S[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]).filter(x=>x[1]?.date).map(([i,x])=>[i,{...x,done:x.done||[]}]));seen(k);if(S.ready)clearTimeout(slow)},bad);
+ col('workouts','w');col('bests','b');
+ db.doc('settings/main').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.exists)return;if(s.exists){const v=s.data();S.level=[0,1,2,3].includes(v.level)?v.level:0;S.steps=[...(v.steps||[])]}seen('s');if(S.ready)clearTimeout(slow)},bad)}
+const hot=window.claude?.hot;
+function boot(d={}){S.tab=PLAN[d?.tab]?d.tab:planned()||ORDER[[1,0,1,1,2,2,0][new Date().getDay()]]||'balance';if(d?.kind)$('kind').value=d.kind;if(d?.val)$('val').value=d.val;paint();if(d?.T){T=d.T;$('timer').hidden=false;document.body.classList.add('t');tick()}store()}
+hot?.snapshot?.(()=>({tab:S.tab,kind:$('kind').value,val:$('val').value,T}));
+hot?.ready?hot.ready(boot):boot(hot?.data||{});
+}
+</script></body></html>
