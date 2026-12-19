@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Handstand training</title>
-<meta name="claude:search" content="Handstand and calisthenics strength tracker with an interval timer. Start with a 4-week basics plan, then pick one of three workouts and a level, run a timer for each exercise, tick off what is done, and follow workouts per week, personal bests and the steps from a wall hold to a straddle press from the ground. Blue and coral, with a drawn V-legs handstand.">
+<meta name="claude:search" content="Handstand and calisthenics strength tracker with an interval timer. Start with a 4-week basics plan, then pick one of three workouts and a level, see a moving figure and steps for each exercise, run its timer, tick off what is done, and follow workouts per week, personal bests and the steps from a wall hold to a straddle press from the ground. Blue and coral, with a drawn V-legs handstand.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Handstand">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -27,19 +27,22 @@ button{cursor:pointer}select,input{background:var(--bg)}
 #top .txt{padding-block:36px;align-self:center}#top h1{font-size:clamp(38px,8vw,64px);margin:6px 0 10px}
 #top p{color:#dce7ff}#top .go{margin-top:18px}#top svg{display:block;width:100%;max-height:380px}
 </style>
-<header id="top" class="band"><div class="in"><div class="txt"><p id="when">Today</p><h1 id="hero">Handstand training</h1><p id="heroSub">From a wall hold to a press from the ground, legs in a V.</p><button class="go" id="start">Start the workout</button></div>
+<header id="top" class="band"><div class="in"><div class="txt"><p id="when">Today</p><h1 id="hero">Handstand training</h1><p id="heroSub">From a wall hold to a press from the ground, legs in a V.</p><div><button class="go" id="start">Start the workout</button></div><button id="wake" aria-pressed="true">Screen stays on</button></div>
 <svg viewBox="0 0 300 330" role="img" aria-label="A handstand with the legs open in a V"><rect y="306" width="300" height="24" fill="#0e2c69"/><ellipse cx="150" cy="307" rx="62" ry="5" fill="#0a2152"/>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 152 92 88 34 34M150 152 208 88 266 34" stroke="#ff9b7a" stroke-width="25"/><path d="M150 152 208 88 266 34" stroke="#ec7c58" stroke-width="25"/><path d="M150 214V158" stroke="#fff" stroke-width="46"/><path d="M131 212 120 258 122 300M169 212 180 258 178 300" stroke="#ffc4ae" stroke-width="17"/><path d="M122 301H108M178 301H192" stroke="#ffc4ae" stroke-width="11"/></g><circle cx="150" cy="258" r="20" fill="#ffc4ae"/><path d="M130 262a20 20 0 0 0 40 0q-20 8-40 0" fill="#5a2413"/></svg></div></header>
 
 <style>
 #tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 #list{list-style:none;margin:20px 0 0;padding:0}
-#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:1px solid var(--line);align-items:center}
-#list .b{display:flex;gap:8px}#list .on{background:var(--mat);border-color:transparent}
-#list .sec{padding-top:32px;border:0}#list li.ok h3{color:var(--soft)}#list .d{font-weight:600;color:var(--link)}
+#list li{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px 24px;padding:22px 0;border-top:1px solid var(--line);align-items:center}
+.fig{display:block;width:100%;background:var(--mat);border-radius:10px}.fig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.leg{stroke:light-dark(#ec7c58,#ff9b7a)}.tor{stroke:light-dark(#1746a2,#6f9bf5)}.arm{stroke:light-dark(#101b38,#eef3ff)}.hd{fill:light-dark(#101b38,#eef3ff)}.far{stroke:light-dark(#9db0dc,#52699f)}.prop{fill:light-dark(#7f91bd,#8092c0)}.flr{fill:light-dark(#1746a2,#4a6bb8)}.bk{fill:light-dark(#c3d2f5,#213873)}
+#list details{margin:8px 0 12px}#list summary{font-weight:600;color:var(--link);cursor:pointer;padding:10px 0}#list details li{display:list-item;padding:0;border:0}#list details ol{margin:0;padding-left:22px;display:grid;gap:6px}#list details p{margin-top:8px}
+#list .b{display:flex;gap:8px;margin-top:10px}#list .on{background:var(--mat);border-color:transparent}
+#list .sec{display:block;padding-top:36px;border:0}#list li.ok h3{color:var(--soft)}#list .d{font-weight:600;color:var(--link)}
 #fin{margin-top:20px;width:100%;min-height:54px;font-size:18px}
 #msg{min-height:24px;margin-top:8px}
-@media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr)}#list .b button{flex:1}}
+@media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr)}#list .fig{max-height:230px}#list .b button{flex:1}}
 </style>
 <main><section class="band" id="workout"><div class="in"><h2 id="sname">Workout</h2><p class="soft" id="sinfo" style="margin:6px 0 16px"></p>
 <div class="row"><div class="row" id="tabs" role="group" aria-label="Workout"></div><label class="row">Level <select id="level"><option value="0">Basics, weeks 1–4</option><option value="1">1, at the wall</option><option value="2">2, balancing free</option><option value="3">3, pressing up</option></select></label></div>
@@ -65,7 +68,7 @@ button{cursor:pointer}select,input{background:var(--bg)}
 #steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px}
 #steps li{border-top:6px solid var(--line);padding-top:12px}#steps li.f{border-color:var(--coral)}#steps button{margin-top:12px}
 .safe{margin:36px 0 0;max-width:68ch;display:grid;gap:10px}
-footer{height:24px}body.t footer{height:250px}
+footer{height:24px}body.t footer{height:280px}
 </style>
 <section class="band"><div class="in"><h2>From the wall to the ground press</h2><ol id="steps"></ol>
 <div class="safe"><h3>Train safely</h3><p>Learn to bail before you practise free: when you tip over, turn one hand and step down sideways like a cartwheel. Keep the space around you clear.</p><p>Warm up your wrists every time. Muscles may burn, but sharp pain in a wrist, elbow or shoulder means stop for today, and see a physio if it stays.</p><p>Stay on a level until you pass its step. The press usually takes many months, so short holds with good form beat long ugly ones.</p></div></div></section></main><footer></footer>
@@ -73,10 +76,10 @@ footer{height:24px}body.t footer{height:250px}
 <style>
 #timer{position:fixed;inset:auto 0 0;background:#0e2c69;color:#fff;padding:14px max(5vw,16px) calc(14px + env(safe-area-inset-bottom,0px));z-index:5;transition:background .2s}
 #timer[hidden]{display:none}#timer.work{background:#ff9b7a;color:#2b0d02}#timer .in{display:grid;gap:6px}
-#clock{font:700 76px/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
-#timer button{border-color:currentColor;flex:1 1 auto;padding:0 10px}#tp{height:6px;border-radius:3px;background:#0003;overflow:hidden}#tp i{display:block;height:100%;background:currentColor}
+#clock{font:700 clamp(54px,16vw,76px)/1 "Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#timer button{border-color:currentColor;flex:1 1 auto;padding:0 10px}#tfig .fig{width:104px;background:#dfe9ff;color-scheme:light}#wake{margin-top:10px;border-color:#fff8;color:#fff;font-weight:500}#tp{height:6px;border-radius:3px;background:#0003;overflow:hidden}#tp i{display:block;height:100%;background:currentColor}
 </style>
-<aside id="timer" aria-label="Exercise timer" hidden><div class="in"><div class="row" style="justify-content:space-between"><div><strong id="tn"></strong><div id="tph"></div></div><div id="clock">0:00</div></div><div id="tp"><i></i></div><div class="row"><button id="tpause">Pause</button><button id="tskip">Skip</button><button id="tless" aria-label="5 seconds less">−5 s</button><button id="tmore" aria-label="5 seconds more">+5 s</button><button id="tsound">Sound on</button><button id="tx">Close</button></div></div></aside>
+<aside id="timer" aria-label="Exercise timer" hidden><div class="in"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:12px"><div id="tfig"></div><div style="flex:1"><strong id="tn"></strong><div id="tph"></div></div><div id="clock">0:00</div></div><div id="tp"><i></i></div><div class="row"><button id="tpause">Pause</button><button id="tskip">Skip</button><button id="tless" aria-label="5 seconds less">−5 s</button><button id="tmore" aria-label="5 seconds more">+5 s</button><button id="tsound">Sound on</button><button id="tx">Close</button></div></div></aside>
 
 <script>
 {
@@ -91,7 +94,7 @@ const PLAN={
   3:[WR,['free','Free handstand',6,30,60,'Aim for one long, still hold each set.'],['vhold','V-legs handstand',6,20,60,'Balance first, then open both legs slowly and evenly into the V.'],['tuckhs','Tuck and open',4,20,60,'From balance, bend to a tuck and stretch up again without falling.'],['taps','Wall shoulder taps',4,25,60,'Chest to the wall. Shift over one arm, tap the shoulder, change.']]}},
  press:{name:'Press',day:3,ex:{
   1:[WR,['pikepu','Pike push-ups',4,30,75,'Hips high. Lower the head in front of the hands. Around 6 to 8 reps.'],['lean','Plank lean',4,20,45,'From a push-up position, lean the shoulders past the hands. Arms locked.'],['walk','Wall walks',4,30,75,'From a plank, walk feet up and hands in, then back out with control.'],['tucksit','Tuck support hold',4,15,45,'Hands beside the hips, push down, lift the hips with knees tucked. Use chairs or blocks if needed.'],PK],
-  2:[WR,['pikepu','Raised pike push-ups',4,30,90,'Feet on a chair or box. Around 5 to 8 reps.'],['neg','Wall press negatives',5,20,75,'Chest to the wall. Open the legs and lower them as slowly as you can.'],['boxlean','Box press lean',4,20,60,'Feet on a box, hands on the floor. Stack the hips over the shoulders until the feet feel light.'],['lsit','L-sit',5,15,45,'Straight legs if you can, one leg tucked if not.']],
+  2:[WR,['pikepu','Raised pike push-ups',4,30,90,'Feet on a chair or box. Around 5 to 8 reps.'],['neg','Wall press negatives',5,20,75,'Back to the wall, hips resting on it. Open the legs and lower them as slowly as you can.'],['boxlean','Box press lean',4,20,60,'Feet on a box, hands on the floor. Stack the hips over the shoulders until the feet feel light.'],['lsit','L-sit',5,15,45,'Straight legs if you can, one leg tucked if not.']],
   3:[WR,['boxpress','Press from a box',5,20,90,'Legs wide on the box. Lean, lift the hips over the hands, float up. 1 to 3 reps.'],['fneg','Free press negatives',5,15,90,'From a handstand, lower wide legs slowly to the floor.'],['floor','Straddle press from the floor',5,15,90,'Hands down, legs wide, lean forward. Lift with the hips, do not jump.'],['lsit','Straddle L-sit',4,20,60,'Hands between the legs. Push tall and lift both heels.']]}},
  vlegs:{name:'V legs',day:5,ex:{
   1:[WR,['pancake','Seated V stretch',3,45,30,'Legs wide, knees up to the ceiling. Tilt the hips forward with a long back.'],['comp','Pike leg lifts',4,25,45,'Sit with straight legs, hands by the knees. Lift both heels in small pulses.'],['vlift','V leg lifts',4,25,45,'Legs wide, hands in front. Lift both heels without leaning back.'],['wallv','Wall V open and close',4,25,60,'Chest to the wall. Open the legs to a V and close again, slowly.'],PK],
@@ -107,6 +110,139 @@ const FORCE=[
  [['pushup','Diamond push-ups',3,45,75,'Hands close together under your chest, elbows along your sides.',10],['row','Pull-ups',3,40,90,'Start from a dead hang, shoulders down first. No swinging.',5],['squat','Bulgarian split squats',3,70,60,'Back foot on a chair against the wall. 8 for each leg.',16]],
  [['pushup','Archer push-ups',3,50,90,'Hands wide. Lower to one side while the other arm stays straight, then change sides.',8],['row','Pull-ups',4,45,90,'Pull your chest towards the bar. Lower with control.',8],['squat','Pistol squats to a chair',3,60,60,'On one leg, sit down slowly and stand up again. 5 for each leg.',10]]];
 for(const k in PLAN)for(const l in PLAN[k].ex)PLAN[k].ex[l]=[...PLAN[k].ex[l],...FORCE[l]];
+// Moving figures. A pose: h = hand on the floor with u = [angle, reach] up to the shoulder and s = angle from shoulder to hip,
+// or p = hip with t = angle from hip to shoulder. f or l = foot (a point, or [angle, reach] from the hip). A 2 is the far limb.
+// Angles in degrees: 0 is right, 90 is down. The floor is at y 130. d = seconds that a pose is held.
+const G=127,HS={h:[100,G],u:[-90,34],s:-90,l:[-90,50]},ST={p:[90,75],t:-90,f:[90,124],ft:0};
+const PL={h:[140,G],u:[-90,34],s:160.5,f:[61,121],ft:90},PD={h:[140,G],u:[-72,14.7],s:174.5,f:[61,121],ft:90};
+const P4={h:[100,G],u:[-100,34],s:-130,l:[-262,50],L:50,ft:90,d:.8},P3={h:[100,G],u:[-97,34],s:-112,l:[-215,42],L:42,ft:145},P2={h:[100,G],u:[-93,34],s:-93,l:[-150,44],L:44,ft:-150},P1={h:[100,G],u:[-90,34],s:-88,l:[-88,50],L:50,ft:-88,d:1.2};
+const LUNGE={h:[100,G],u:[-100,34],s:-155,l:[-250,44],l2:[-160,50],ft:90,ft2:-160,d:.6},KMID={h:[100,G],u:[-93,34],s:-108,l:[-165,50],l2:[-100,50],ft:-165,ft2:-100};
+const F={w:9,e:-1,e2:1,k:1,k2:-1},FH={...F,p:[100,59],t:90,h:[91,G],h2:[109,G],e:1,e2:-1},PU={...F,p:[100,72],t:-90,h:[78,8],h2:[122,8],l:[92,50],l2:[88,50],ft:90,ft2:90};
+const BL={box:[90,116,20,14]},SEAT={h:[100,113],u:[-80,24],s:85,f:[148,124],ft:-80,d:.5},LHOLD={h:[100,113],u:[-90,34],s:85,f:[153,111],ft:-3,d:2.5};
+const V=[{...FH,l:[-91,50],l2:[-89,50],d:.6},{...FH,l:[-138,50],l2:[-42,50],d:2}];
+const FIG={
+ pikehold:{box:[80,121,20,9],q:[{h:[130,G],u:[-100,34],s:-150,f:[90,111],ft:95,d:.6},{h:[130,G],u:[-92,34],s:-125,f:[90,111],ft:95,d:2.5}]},
+ pikewalk:{q:[{...PL,j:1,f2:[61,121],ft2:90},{h:[140,G],u:[-91,34],j:1,f:[75,121],f2:[80,121],ft:90,ft2:90,d:0,m:.8},{h:[140,G],u:[-93,34],j:1,f:[91,121],f2:[87,121],ft:90,ft2:90,d:0,m:.8},{h:[140,G],u:[-95,34],j:1,f:[101,120],f2:[99,120],ft:90,ft2:90,d:.6,m:.8}]},
+ curl:{vb:[72,10,96,71],q:[{...ST,a:[0,34],wa:45},{...ST,a:[0,34],wa:-60}]},
+ rcurl:{vb:[72,10,96,71],q:[{...ST,a:[0,34],wa:60},{...ST,a:[0,34],wa:-45}]},
+ puppy:{ball:[126,121,9],q:[{p:[60,99],t:-4,h:[126,109],f:[36,125],ft:180,d:.5},{p:[60,99],t:22,h:[126,109],f:[36,125],ft:180,n:-6,d:2.5}]},
+ iraise:{q:[{p:[80,123],t:0,a:[2,34],l:[180,50],ft:180,n:6,d:.5},{p:[80,123],t:-5,a:[-17,34],l:[180,50],ft:180,n:2,d:.8}]},
+ pushup:{q:[PL,PD]},
+ archer:{q:[{...F,T:7,p:[100,107],t:-90,h:[70,G],h2:[130,G]},{...F,T:7,p:[110,122],t:-90,h:[70,G],h2:[130,G],d:.7},{...F,T:7,p:[100,107],t:-90,h:[70,G],h2:[130,G]},{...F,T:7,p:[90,122],t:-90,h:[70,G],h2:[130,G],d:.7}].map(x=>({...x,e:1,e2:-1})),c:1},
+ row:{bar:[97,72],q:[{h:[97,72],u:[124,33.8],s:14.5,f:[159,121],ft:-70},{h:[97,72],u:[143,15],s:28.4,f:[159,121],ft:-70,d:.6}]},
+ pullup:{rail:1,q:[PU,{...PU,p:[100,50],d:.6}]},
+ pullneg:{rail:1,q:[{...PU,p:[100,50],d:.8},{...PU,m:3.2,d:.6}],c:1},
+ squat:{q:[{...ST,a:[60,34]},{p:[68,104],t:-58,a:[-5,34],f:[90,124],ft:0,d:.4}]},
+ split:{q:[{p:[95,77],t:-90,a:[80,30],f:[122,124],f2:[64,119],ft:0,ft2:90},{p:[93,101],t:-88,a:[80,30],f:[122,124],f2:[64,119],ft:0,ft2:90}]},
+ bulgarian:{box:[42,94,28,36],q:[{p:[99,77],t:-88,a:[80,30],f:[114,124],f2:[64,90],ft:0,ft2:180},{p:[90,99],t:-76,a:[80,30],f:[114,124],f2:[64,90],ft:0,ft2:180}]},
+ pistol:{box:[40,101,30,29],q:[{...ST,a:[20,34],l2:[62,50],ft2:-20},{p:[60,97],t:-58,a:[0,34],f:[90,124],l2:[2,50],ft:0,ft2:-75,d:.5}]},
+ wrist:{q:[{p:[64,100],t:-12,h:[104,G],f:[44,125],ft:180,d:.2},{p:[78,100],t:-12,h:[104,G],f:[52,125],ft:180,d:.2}]},
+ cwall:{wall:88,q:[{h:[146,G],u:[-95,34],j:1,f:[97,76],ft:170,d:.5},{h:[118,G],u:[-94,34],j:1,f:[97,18],ft:230,d:.1},{h:[104,G],u:[-92,34],j:1,f:[94,9.5],ft:-100,d:2.5}]},
+ hollow:{q:[{p:[104,123],t:180,a:[180,34],l:[0,50],ft:0,d:.5},{p:[104,123],t:194,a:[197,34],l:[-14,50],ft:-14,d:2.5}]},
+ hrock:{q:[{p:[106,121],t:184,a:[187,34],l:[-25,50],ft:-25,d:0},{p:[100,121],t:206,a:[209,34],l:[-3,50],ft:-3,d:0}]},
+ shrug:{wall:88,q:[{h:[104,G],u:[-92,34],s:-96,l:[-96,50],n2:13,A:34},{h:[104,G],u:[-92,28],A:28,s:-96,l:[-96,50],n2:8}]},
+ kick:{wall:113,q:[LUNGE,KMID,{h:[100,G],u:[-88,34],s:-87,l:[-87,50],l2:[-87,50],ft:-87,ft2:-87,d:1.2}]},
+ free:{q:[LUNGE,KMID,{...HS,l2:[-90,50],ft:-90,ft2:-90,d:2}]},
+ toe:{wall:88,q:[{h:[104,G],u:[-92,34],s:-96,l:[-96,50],d:.6},{h:[104,G],u:[-91,34],s:-91,l:[-90,50],d:1.2}]},
+ vhold:{q:V},wallv:{back:1,q:V},
+ tuckhs:{q:[{...HS,ft:-90,d:.8},{...HS,s:-88,l:[-108,18],ft:-120,d:.8}]},
+ taps:{back:1,q:[{...FH,l:[-92,50],l2:[-88,50],d:.1},{...FH,p:[96,59],l:[-92,50],l2:[-88,50],h2:[90,99],d:.4},{...FH,l:[-92,50],l2:[-88,50],d:.1},{...FH,p:[104,59],l:[-92,50],l2:[-88,50],h:[110,99],d:.4}],c:1},
+ pikepu:{q:[{h:[130,G],u:[-90,34],j:1,f:[94,119],ft:90},{h:[130,G],u:[-77,17.5],j:1,f:[94,119],ft:90,d:.4}]},
+ pikepu2:{box:[58,104,32,26],q:[{h:[130,G],u:[-90,34],j:1,f:[80,95],ft:90},{h:[130,G],u:[-76,16.5],j:1,f:[80,95],ft:90,d:.4}]},
+ lean:{q:[{...PL,h:[130,G],f:[51,121]},{h:[130,G],u:[-67,34],s:160.5,f:[64,122],ft:75,d:1.8}]},
+ walk:{wall:48,q:[{...PL,h:[134,G],j:1,f:[55,121]},{h:[108,G],u:[-95,34],j:1,f:[57,76],ft:170,d:.1},{h:[66,G],u:[-92,34],j:1,f:[56,9.5],ft:-98,d:1}]},
+ tucksit:{...BL,q:[{h:[100,113],u:[-80,24],s:85,f:[126,124],ft:0,d:.5},{h:[100,113],u:[-90,34],s:85,f:[124,113],ft:20,d:2.2}]},
+ lsit:{...BL,q:[SEAT,LHOLD]},
+ vsl:{...BL,q:[{...SEAT,f2:[143,114],ft2:-80},{...LHOLD,f2:[151,100],ft2:-8}]},
+ neg:{wall:113,q:[{...P1,m:2.4},{...P2,m:1.6,d:0},{...P3,m:1.6,d:0},{...P4,m:1.6}],c:1},
+ fneg:{q:[{...P1,m:2.4},{...P2,m:1.6,d:0},{...P3,m:1.6,d:0},{...P4,m:1.6}],c:1},
+ floor:{q:[P4,{...P3,m:1.4,d:0},{...P2,d:0},P1]},
+ boxpress:{box:[46,116,34,14],q:[{h:[100,G],u:[-97,34],s:-118,l:[-255,46],L:46,ft:95,d:.8},{...P3,d:0},{...P2,d:0},P1]},
+ float:{q:[P4,{h:[100,G],u:[-84,34],s:-126,l:[-250,44],L:44,ft:100,d:1.4}]},
+ boxlean:{box:[72,110,32,20],q:[{h:[130,G],u:[-104,34],j:1,f:[92,101],ft:90,d:.5},{h:[130,G],u:[-86,34],j:1,f:[92,101],ft:90,d:1.6}]},
+ pike:{q:[{p:[76,122],t:-90,h:[104,117],f:[126,124],ft:-80,d:.5},{p:[76,122],t:-20,h:[128,114],f:[126,124],ft:-80,n:14,d:2.5}]},
+ comp:{q:[{p:[76,122],t:-72,h:[104,121],f:[126,124],ft:-5,d:.2},{p:[76,122],t:-70,h:[104,121],f:[125,106],ft:-18,d:.4}]},
+ pancake:{q:[{p:[76,122],t:-90,h:[102,122],f:[125,126],f2:[123,106],ft:-80,ft2:-80,d:.5},{p:[76,122],t:-18,h:[138,122],f:[125,126],f2:[123,106],ft:-80,ft2:-80,n:8,d:2.2}]},
+ vlift:{q:[{p:[76,122],t:-70,h:[106,124],f:[125,126],f2:[123,106],ft:0,ft2:-15,d:.2},{p:[76,122],t:-68,h:[106,124],f:[124,108],f2:[121,97],ft:-18,ft2:-30,d:.4}]},
+ tuckv:{...BL,q:[{h:[100,113],u:[-90,34],s:85,f:[124,113],ft:20,d:.6},{h:[100,113],u:[-106,34],s:68,f:[140,78],ft:-40,d:1.8}]},
+ vsit:{...BL,q:[{...LHOLD,d:.6},{h:[100,113],u:[-114,34],s:52,f:[134,66],ft:-58,d:1.8}]}
+};
+for(const k of 'pikehold pikewalk pushup archer pikepu pikepu2 tucksit lsit vsl boxlean pike comp pancake vlift tuckv vsit'.split(' '))FIG[k].vb=[34,31,140,103];
+for(const[k,x]of[['hollow',30],['hrock',30],['iraise',18],['lean',44],['puppy',16],['wrist',22],['row',46]])FIG[k].vb=[x,31,140,103];
+// Which figure an exercise uses when it differs by workout or level
+const figOf=(k,l,x)=>({pushup:[,,'pushup','archer'],row:['row','pullneg','pullup','pullup'],squat:['squat','split','bulgarian','pistol'],pikepu:[,,'pikepu2'],lsit:[,,,'vsl'],tucksit:k==='vlegs'?[,,'tuckv']:[]}[x]?.[l]||x);
+const TL=34,AL=34,LL=50,rad=a=>a*Math.PI/180,to=(p,a,r)=>[p[0]+Math.cos(rad(a))*r,p[1]+Math.sin(rad(a))*r];
+function bone(a,b,len,sg){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,r=Math.min(d,len),ux=dx/d,uy=dy/d,z=Math.min(1,Math.max(0,(1-r/len)/.07-.35)),o=Math.sqrt(Math.max(0,(len/2)**2-(r/2)**2))*sg*z*z*(3-2*z);return[a,[a[0]+ux*r/2-uy*o,a[1]+uy*r/2+ux*o],[a[0]+ux*r,a[1]+uy*r]]}
+function solve(q){const w=q.w||0,A=q.A||AL,T=q.T||TL;let p=q.p,t=q.t,S;
+ if(p)S=to(p,t,T);else{S=to(q.h,q.u[0],q.u[1]);if(q.j){const dx=S[0]-q.f[0],dy=S[1]-q.f[1],d=Math.hypot(dx,dy),c=Math.acos(Math.max(-1,Math.min(1,(LL*LL+d*d-T*T)/(2*LL*d))));p=to(q.f,(Math.atan2(dy,dx)-c)*180/Math.PI,LL)}else p=to(S,q.s,T);t=Math.atan2(S[1]-p[1],S[0]-p[0])*180/Math.PI}
+ const side=(x,v)=>[x[0]+v,x[1]],o={S,p,t,w},arm=(h,a,v,e)=>h||a?bone(side(S,v),h||to(side(S,v),a[0],a[1]),A,e):null,leg=(f,l,v,k)=>f||l?bone(side(p,v),f||to(side(p,v),l[0],l[1]),q.L||LL,k):null;
+ o.a=arm(q.h,q.a,-w,q.e??1);o.a2=arm(q.h2,q.a2,w,q.e2??1);o.l=leg(q.f,q.l,-w*.5,q.k??-1);o.l2=leg(q.f2,q.l2,w*.5,q.k2??-1);
+ const foot=(l,a)=>l&&l.push(to(l[2],a??Math.atan2(l[2][1]-l[1][1],l[2][0]-l[1][0])*180/Math.PI,7));foot(o.l,q.ft);foot(o.l2,q.ft2);
+ o.hd=to(S,t+(q.n||0),q.n2??13);return o}
+// Angles turn the short way round, so that a figure never makes a somersault
+const turn=(x,y,k)=>x+((((y-x)%360)+540)%360-180)*k,ANG=/^(s|t|ft2?|wa)$/,POL=/^(u|a2?|l2?)$/;
+const mix=(a,b,k)=>{const o={...a};for(const i in b){const x=a[i],y=b[i];o[i]=typeof y==='number'&&typeof x==='number'?ANG.test(i)?turn(x,y,k):x+(y-x)*k:Array.isArray(y)&&Array.isArray(x)?y.map((v,n)=>n===0&&POL.test(i)?turn(x[0],v,k):x[n]+(v-x[n])*k):k<.5?x??y:y}return o};
+function poseAt(fig,s){const n=fig.q.length,seq=fig.c?fig.q.map((_,i)=>i):[...fig.q.keys(),...[...fig.q.keys()].slice(1,-1).reverse()];const st=seq.map((x,i)=>{const y=seq[(i+1)%seq.length];return[x,y,fig.q[x].d??.3,fig.q[y].m??1]});let T=st.reduce((a,x)=>a+x[2]+x[3],0);s%=T;for(const[x,y,d,m]of st){if(s<d)return fig.q[x];s-=d;if(s<m){const k=s/m;return mix(fig.q[x],fig.q[y],k*k*(3-2*k))}s-=m}return fig.q[0]}
+const LN=p=>'M'+p.map(x=>x[0].toFixed(1)+' '+x[1].toFixed(1)).join('L');
+function body(q){const o=solve(q),P=(d,c,w)=>d?`<path class="${c}" d="${LN(d)}" stroke-width="${w}"/>`:'';
+ const front=o.w>0;let s='';
+ if(!front)s+=P(o.l2,'far',8)+P(o.a2,'far',6.5);
+ if(front)s+=P([[o.S[0]-o.w,o.S[1]],[o.S[0]+o.w,o.S[1]]],'tor',8)+P([o.p,o.S],'tor',15)+P(o.l2,'leg',8.5)+P(o.a2,'arm',6.5);
+ else s+=P([o.p,o.S],'tor',12);
+ s+=P(o.l,'leg',8.5)+`<circle class="hd" cx="${o.hd[0].toFixed(1)}" cy="${o.hd[1].toFixed(1)}" r="7.5"/>`+P(o.a,'arm',6.5);
+ if(q.wa!=null){const e=o.a[2],b=to(e,q.wa,7);s+=P([e,b],'arm',6)+`<circle class="prop" cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="6"/>`}
+ return s}
+function scene(f){const R=(x,y,w,h)=>`<rect class="prop" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;return(f.back?'<rect class="bk" x="40" y="-14" width="120" height="144"/>':'')+'<rect class="flr" x="0" y="130" width="200" height="4"/>'+(f.box?R(...f.box):'')+(f.wall?R(f.wall<100?f.wall-5:f.wall,-14,5,144):'')+(f.ball?`<circle class="prop" cx="${f.ball[0]}" cy="${f.ball[1]}" r="${f.ball[2]}"/>`:'')+(f.bar?`<circle class="prop" cx="${f.bar[0]}" cy="${f.bar[1]}" r="4"/>`:'')+(f.rail?R(55,5,90,4):'')}
+const figSvg=(k,label)=>{const f=FIG[k];return`<svg class="fig" data-fig="${k}" viewBox="${(f.vb||[0,-14,200,148]).join(' ')}" role="img" aria-label="${label}">${scene(f)}<g>${body(f.q.at(-1))}</g></svg>`};
+// Step by step: 3 steps, then the mistake to avoid
+const HOW={
+pikehold:['Feet on the blocks, hands flat on the floor, shoulder-width apart.','Come up on your toes and move your hips up and over your shoulders.','Push the floor away, look at your feet and breathe.','Shoulders that sink down to your ears.'],
+pikewalk:['Start in a plank with your hands under your shoulders.','Walk your feet in with small steps. Let your hips rise.','Stop when your hips are high, then walk back to the plank.','Bent arms, or a lower back that sags in the plank.'],
+curl:['Stretch one arm straight ahead, palm up, weight in your hand.','Curl only your wrist up.','Lower it slowly, all the way down. Then change arms.','Moving the whole arm instead of only the wrist.'],
+rcurl:['Stretch one arm straight ahead, palm down, weight in your hand.','Lift the back of your hand towards you.','Lower it slowly. Then change arms.','A weight that is too heavy. This side is much weaker.'],
+puppy:['Kneel with your hips above your knees and your forearms on the cushion.','Let your chest sink towards the floor.','Keep your arms straight and breathe out slowly.','Hips that slide back to your heels.'],
+iraise:['Lie face down with both arms stretched past your ears.','Lift your arms off the floor, thumbs up.','Hold for one second and lower with control.','Throwing the arms up, or lifting your head.'],
+pushup:['Hands under your shoulders. Head, hips and heels in one line.','Lower until your chest is just above the floor, elbows at 45 degrees.','Push up until your arms are straight.','Hips that sag or stick up, and elbows straight out to the side.'],
+diamond:['Put your hands together under your chest. Thumbs and fingers make a diamond.','Lower with your elbows close to your sides.','Push up until your arms are straight.','Elbows that flare out. Go on your knees if that happens.'],
+archer:['Place your hands much wider than your shoulders.','Lower towards one hand. The other arm stays straight.','Push up, then go to the other side.','Turning your hips. Keep them level.'],
+row:['Hang under the bar with straight arms, heels on the floor.','Pull your chest to the bar and squeeze your shoulder blades.','Lower slowly until your arms are straight.','Hips that drop. Stay as stiff as a plank.'],
+pullneg:['Step up so that your chin is above the bar.','Take your feet away and lower yourself in 3 to 5 seconds.','Go on until your arms are straight, then step up again.','Dropping fast in the last part.'],
+pullup:['Hang with straight arms, hands a little wider than your shoulders.','Pull your shoulders down first, then pull your chin over the bar.','Lower with control until your arms are straight.','Swinging, or kicking with your legs.'],
+squat:['Stand with your feet shoulder-width, toes slightly out.','Sit back and down. Your knees follow your toes.','Push through your whole foot to stand up.','Heels that come up, or knees that fall inwards.'],
+split:['Take a big step and stay in that position.','Lower straight down until the back knee is just above the floor.','Push up through the front heel. Change legs after 8.','Leaning forward, or pushing with the back leg.'],
+bulgarian:['Put the top of your back foot on a chair that cannot slide.','Lower straight down on your front leg.','Push up through the front heel. Change legs after 8.','Standing too close to the chair.'],
+pistol:['Stand on one leg in front of a chair, the other leg forward.','Sit back slowly until you touch the chair.','Stand up on the same leg. Change legs after 5.','Falling onto the chair for the last part.'],
+wrist:['On hands and knees, palms flat, fingers forward.','Rock forward and back over your hands.','Also do it with your fingers back, and on the backs of your hands.','Pushing through pain. A light stretch is enough.'],
+cwall:['Start in a plank with your feet at the wall and walk them up.','Walk your hands in until your body is almost vertical.','Squeeze legs and belly, push tall, and walk back down.','An arched back. Only your toes should touch.'],
+hollow:['Lie on your back with your arms past your ears.','Press your lower back down, lift shoulders and legs.','Hold and keep breathing. Higher legs make it easier.','A gap under your lower back.'],
+hrock:['Take the hollow hold: lower back down, arms and legs up.','Rock from shoulders to hips like a boat.','Keep exactly the same shape.','Bending at the hips to make speed.'],
+shrug:['Take the wall hold with straight arms.','Let your shoulders sink towards your ears.','Push as tall as you can and hold for a second.','Bending the elbows.'],
+kick:['Hands on the floor, one hand-length from the wall. One foot forward.','Swing the back leg up and push softly with the front foot.','Bring your legs together and let your heels touch the wall.','Kicking too hard, or bent arms.'],
+free:['Hands shoulder-width, fingers spread, eyes between your hands.','Kick up softly and bring your legs together.','Tipping over? Press your fingertips. Falling back? Press the heel of your hand.','Walking on your hands. Step down and try again.'],
+toe:['Start in the chest-to-wall hold.','Press your fingertips into the floor, so that your toes leave the wall.','Balance for a moment and come back.','Pushing off with your feet. The hands do the work.'],
+vhold:['Find your balance with your legs together.','Open both legs slowly, at the same speed.','Hold the V with straight knees and pointed toes, then close.','One leg that goes first. That pulls you off balance.'],
+wallv:['Take the chest-to-wall hold with your legs together.','Slide both legs open along the wall.','Hold for a second and close slowly.','Arching your back while the legs open.'],
+tuckhs:['Find your balance in a straight handstand.','Bend your knees slowly to your chest.','Stretch up again without moving your hands.','Shoulders that move forward. Stay tall.'],
+taps:['Chest to the wall, feet a little apart.','Shift your weight over one hand.','Tap your shoulder with the other hand and put it back. Change.','Turning your hips. Shift first, then lift.'],
+pikepu:['Hips high, arms straight, body in an upside-down V.','Lower your head to a point in front of your hands.','Push back up until your arms are straight.','Lowering straight down between your hands.'],
+pikepu2:['Feet on a chair or box against the wall, hips above your shoulders.','Lower your head to a point in front of your hands.','Push back up until your arms are straight.','Hips that drop, so that it turns into a push-up.'],
+lean:['Start in a plank with straight arms.','Roll forward on your toes until your shoulders are past your hands.','Round your upper back, hold and come back.','Bent elbows. Lean less far.'],
+walk:['Start in a plank with your feet at the wall.','Walk your feet up and your hands towards the wall.','Stop when you can still hold it, then walk back down.','Going so close that you cannot get down with control.'],
+tucksit:['Hands on blocks or two sturdy chairs, beside your hips.','Push down until your arms are straight and your hips lift.','Pull your knees up and hold.','Shoulders up at your ears.'],
+tuckv:['Lift up in the tuck support.','Lean back a little and push your hips forward.','Stretch your legs up high and hold.','Leaning back with bent arms.'],
+lsit:['Hands on blocks beside your hips.','Push down until your hips lift.','Stretch your legs straight ahead and hold.','A rounded, hanging back. Keep your chest up.'],
+vsl:['Sit with your legs wide and your hands in front of you, between your legs.','Push down, lean forward a little and lift your hips.','Lift both heels and hold.','Bent knees. Lift lower, but keep them straight.'],
+neg:['Kick up with your back to the wall, hands about 20 cm from it.','Rest your hips lightly on the wall and open your legs wide.','Lower your legs as slowly as you can to the floor.','Dropping the last part, or bent arms.'],
+fneg:['Find your balance in a handstand and open your legs.','Lower your legs while your shoulders lean slightly forward.','Touch the floor softly with your toes.','Shoulders that move back, so that you fall out of it.'],
+floor:['Stand with your legs wide, hands flat on the floor.','Lean your shoulders past your hands until your feet feel light.','Lift your hips over your hands, then close your legs at the top.','Jumping. Use a box if your feet do not float yet.'],
+boxpress:['Stand on the box with your legs wide, hands on the floor in front.','Lean forward until your hips are above your shoulders.','Let your feet float up and close your legs at the top.','Bent arms. Take a higher box instead.'],
+float:['Stand with your legs wide, hands flat on the floor.','Lean forward with straight arms.','Let your toes leave the floor, hold briefly and come back.','A little jump. Wait until the lean lifts your feet.'],
+boxlean:['Feet on a box, hands on the floor, hips high.','Move your hips over your shoulders.','Push tall until your feet feel light, hold and come back.','Shoulders that drop behind your hands.'],
+pike:['Sit with your legs straight and your back long.','Fold from your hips and reach past your feet.','Breathe out and go a little deeper each time.','Rounding your back to reach further.'],
+comp:['Sit with straight legs, hands on the floor beside your knees.','Lift both heels a few centimetres.','Lower softly and lift again, without resting.','Leaning back. Hands closer to your hips is easier.'],
+pancake:['Sit with your legs wide, kneecaps to the ceiling.','Tilt your hips and walk your hands forward.','Bring your belly down first, then your chest.','Knees that roll inwards.'],
+vlift:['Sit with your legs wide and both hands on the floor in front.','Lift both heels with straight knees.','Lower softly and lift again.','Leaning back to get higher.'],
+vsit:['Start in an L-sit.','Push your hips forward and lean your shoulders back.','Lift your feet above your hips and hold.','Bending your arms or knees to get there.']};
 const DN=['','Monday','','Wednesday','','Friday'],nm=(k,l)=>l===0?'Basics':PLAN[k]?.name;
 const KINDS={wall:['Wall hold','sec'],free:['Free handstand','sec'],v:['V-legs handstand','sec'],press:['Presses in a row','reps'],push:['Push-ups in a row','reps'],pull:['Pull-ups in a row','reps']};
 const STEPS=[['wall','Hold 45 s at the wall','Chest to the wall, straight line. Then go to level 2.'],['free','Balance free for 10 s','No wall, no steps. Stay on level 2.'],['v','Hold the V for 10 s','Free handstand with open legs. Then go to level 3.'],['press','Press up from the ground','Wide legs, no jump, from floor to handstand.']];
@@ -115,6 +251,7 @@ const monday=(d,w=0)=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.g
 const say=s=>at(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),mmss=s=>Math.floor(s/60)+':'+pad(s%60);
 const planned=()=>Object.keys(PLAN).find(k=>PLAN[k].day===new Date().getDay());
 const S={tab:null,level:0,steps:[],w:{},b:{},ready:false},ORDER=Object.keys(PLAN);
+const open=new Set();
 const LS='handstand_v1',web=!window.claude; // outside Claude, progress is kept in this browser
 let db=null,T=null,sound=true,ac=null,q=Promise.resolve();
 const id=k=>today()+'_'+k,list=()=>PLAN[S.tab].ex[S.level],mins=()=>Math.round(list().reduce((a,e)=>a+5+e[2]*e[3]+(e[2]-1)*e[4],0)/60+list().length*.5);
@@ -137,7 +274,7 @@ function paint(){
  $('tabs').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${S.level?PLAN[k].name:DN[PLAN[k].day]}</button>`).join('');
  $('level').value=S.level;$('sname').textContent=nm(S.tab,S.level);$('sinfo').textContent=`About ${mins()} minutes, planned for ${DN[PLAN[S.tab].day]}`+(S.level?'':wk<=4?`. Week ${wk} of 4, the same ${list().length} exercises 3 times a week.`:'. Your 4 weeks are done: set the level to 1 when these feel easy.');
  const cur=S.w[id(S.tab)]||{done:[]};
- $('list').innerHTML=list().map((e,i)=>{const on=cur.done.includes(e[0]);return`${e[0]==='pushup'?'<li class="sec"><h2>Strength</h2></li>':''}<li class="${on?'ok':''}"><div><h3>${e[1]}</h3><p class="d">${e[2]>1?e[2]+' sets of ':''}${e[6]?e[6]+' reps in '+e[3]+' s':e[3]+' s'}${e[4]?', '+e[4]+' s rest':''}</p><p class="soft">${e[5]}</p></div><div class="b"><button data-time="${i}" aria-label="Start timer for ${e[1]}">Timer</button><button data-did="${e[0]}" aria-pressed="${on}" class="${on?'on':''}" aria-label="${e[1]} done">${on?'✓ Done':'I did it'}</button></div></li>`}).join('');
+ $('list').innerHTML=list().map((e,i)=>{const on=cur.done.includes(e[0]),fk=figOf(S.tab,S.level,e[0]),how=HOW[e[0]==='pushup'&&S.level===2?'diamond':fk];return`${e[0]==='pushup'?'<li class="sec"><h2>Strength</h2></li>':''}<li class="${on?'ok':''}">${figSvg(fk,e[1]+', shown by a moving figure')}<div><h3>${e[1]}</h3><p class="d">${e[2]>1?e[2]+' sets of ':''}${e[6]?e[6]+' reps in '+e[3]+' s':e[3]+' s'}${e[4]?', '+e[4]+' s rest':''}</p><p class="soft">${e[5]}</p><details data-how="${fk}"${open.has(fk)?' open':''}><summary>Step by step</summary><ol>${how.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Avoid:</b> ${how[3]}</p></details><div class="b"><button data-time="${i}" aria-label="Start timer for ${e[1]}">Timer</button><button data-did="${e[0]}" aria-pressed="${on}" class="${on?'on':''}" aria-label="${e[1]} done">${on?'✓ Done':'I did it'}</button></div></div></li>`}).join('');
  $('fin').textContent=cur.complete?'✓ Logged for today. Undo':'I did this workout';$('fin').className=cur.complete?'':'go';
  const n=w=>{const a=monday(new Date(),w),b=monday(new Date(),w-1);return done.filter(x=>x.date>=a&&x.date<b).length};
  let st=n(0)>=3?1:0;for(let w=1;w<520&&n(w)>=3;w++)st++;
@@ -151,8 +288,9 @@ function bests(){const k=$('kind').value,u=KINDS[k][1],r=Object.entries(S.b).fil
 $('kind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('kind').onchange=bests;
 
 // Timer: works from the clock, so it stays right when the phone was locked
+const tfig=()=>$('tfig').innerHTML=figSvg(figOf(T.key,T.lv??S.level,T.e[0]),T.e[1]);
 function beep(f,d=.15){if(!sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
-function go(i){const e=list()[i];try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}T={key:S.tab,e,set:1,ph:'ready',len:5,end:Date.now()+5000,left:null,last:0};$('timer').hidden=false;document.body.classList.add('t');tick()}
+function go(i){const e=list()[i];try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}T={key:S.tab,lv:S.level,e,set:1,ph:'ready',len:5,end:Date.now()+5000,left:null,last:0};tfig();$('timer').hidden=false;document.body.classList.add('t');tick()}
 function next(from){const[,,sets,work,rest]=T.e;const set=(p,l)=>{T.ph=p;T.len=l;T.end=from+l*1000};
  if(T.ph==='ready'||T.ph==='rest'){if(T.ph==='rest')T.set++;set('work',work);beep(880,.4)}
  else if(T.ph==='work'){if(T.set<sets){set('rest',rest);beep(440,.4)}else{T.ph='done';T.end=from;beep(660,.8);mark(T.key,T.e[0],true)}}}
@@ -168,6 +306,20 @@ $('tskip').onclick=()=>{const p=T.left!==null;next(Date.now());if(p)T.left=T.ph=
 const shift=d=>{if(T.left!==null)T.left=Math.max(1000,T.left+d);else T.end=Math.max(Date.now()+1000,T.end+d);T.len=Math.max(T.len+d/1000,1);tick()};
 $('tless').onclick=()=>shift(-5000);$('tmore').onclick=()=>shift(5000);$('tx').onclick=close;
 $('tsound').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off'};
+
+// Moving figures: only those on the screen are drawn
+const still=matchMedia('(prefers-reduced-motion:reduce)');let last=0;
+function frame(now){requestAnimationFrame(frame);if(now-last<33||still.matches)return;last=now;for(const v of document.querySelectorAll('.fig')){const b=v.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;v.lastElementChild.innerHTML=body(poseAt(FIG[v.dataset.fig],now/1000))}}
+requestAnimationFrame(frame);
+$('list').addEventListener('toggle',e=>{const k=e.target.dataset?.how;if(k)open[e.target.open?'add':'delete'](k)},true);
+
+// Keep the screen on while this page is open. A phone lets go of it when you leave the page, so ask again on return.
+let wake=null,want=true,asking=false;try{want=localStorage.getItem('handstand_wake')!=='off'}catch{}
+const showWake=()=>{const b=$('wake');b.setAttribute('aria-pressed',want);b.textContent=!navigator.wakeLock?'Screen can turn off: this browser cannot keep it on':!want?'Screen can turn off':wake?'✓ Screen stays on':'Tap to keep the screen on'};
+async function keepOn(){if(asking||wake||!want||!navigator.wakeLock||document.hidden)return showWake();asking=true;
+ try{const l=await navigator.wakeLock.request('screen');if(!want)l.release();else{wake=l;l.addEventListener('release',()=>{if(wake===l)wake=null;showWake()})}}catch{}asking=false;showWake()}
+$('wake').onclick=()=>{if(want&&wake){want=false;wake.release();wake=null}else want=true;try{localStorage.setItem('handstand_wake',want?'on':'off')}catch{}keepOn()};
+document.addEventListener('visibilitychange',keepOn);addEventListener('pageshow',keepOn);document.addEventListener('click',e=>{if(e.target.id!=='wake')keepOn()});keepOn();
 
 $('start').onclick=()=>$('workout').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('level').onchange=e=>{if(!ok()){e.target.value=S.level;return}S.level=+e.target.value;saveSet()};
@@ -188,7 +340,7 @@ async function store(){
  col('workouts','w');col('bests','b');
  db.doc('settings/main').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.exists)return;if(s.exists){const v=s.data();S.level=[0,1,2,3].includes(v.level)?v.level:0;S.steps=[...(v.steps||[])]}seen('s');if(S.ready)clearTimeout(slow)},bad)}
 const hot=window.claude?.hot;
-function boot(d={}){S.tab=PLAN[d?.tab]?d.tab:planned()||ORDER[[1,0,1,1,2,2,0][new Date().getDay()]]||'balance';if(d?.kind)$('kind').value=d.kind;if(d?.val)$('val').value=d.val;paint();if(d?.T){T=d.T;$('timer').hidden=false;document.body.classList.add('t');tick()}store()}
+function boot(d={}){S.tab=PLAN[d?.tab]?d.tab:planned()||ORDER[[1,0,1,1,2,2,0][new Date().getDay()]]||'balance';if(d?.kind)$('kind').value=d.kind;if(d?.val)$('val').value=d.val;paint();if(d?.T){T=d.T;tfig();$('timer').hidden=false;document.body.classList.add('t');tick()}store()}
 hot?.snapshot?.(()=>({tab:S.tab,kind:$('kind').value,val:$('val').value,T}));
 hot?.ready?hot.ready(boot):boot(hot?.data||{});
 }
